@@ -1,4 +1,4 @@
-# E Pay
+# MPay Africa
 
 **Low-cost money transfers across Africa, to any phone, network or country.**
 
@@ -19,7 +19,7 @@ The whole prototype is one self-contained `index.html`. Open it in any modern br
 - Send to a **phone number**. The network is detected from the number where the prefix is well established, and the user can always change it.
 - Send to an **email address or @username**. The receiver gets a claim link, and unclaimed money returns after 7 days.
 - A **transparent quote** shows the fee, the exchange rate, the total paid and the exact amount received, next to the typical cost of sending to the region.
-- **Pay from** the E Pay balance, mobile money or a card. The card cost is shown separately.
+- **Pay from** the MPay balance, mobile money or a card. The card cost is shown separately.
 - A **PIN confirmation** step, a receipt with a reference, and a downloadable receipt and statement.
 - **Request money** and **split a bill**, using payment links.
 - **Bills and school fees**, including across borders.
@@ -31,12 +31,12 @@ The whole prototype is one self-contained `index.html`. Open it in any modern br
 - Shares the same wallet and prices as the app. The code `*123#` is a stand-in.
 
 **3. Farmer payouts (for carbon projects)**
-- Enter the carbon income and the farmers' share. E Pay splits it by each farmer's credits and pays every farmer on their own network.
+- Enter the carbon income and the farmers' share. MPay splits it by each farmer's credits and pays every farmer on their own network.
 - It produces a payout report (CSV) with a reference for every payment.
 - Designed to work with the [MitiCarbon calculator](https://edgarmutungisa.github.io/africa-carbon-calculator/).
 
 **4. How it works**
-- Where the cost goes, how E Pay connects to existing networks, the licensing path, the roadmap and sources.
+- Where the cost goes, how MPay connects to existing networks, the licensing path, the roadmap and sources.
 
 ## Pricing in the prototype
 
@@ -56,7 +56,7 @@ Uganda, Kenya, Tanzania, Rwanda, Zambia, Ghana, Nigeria, Senegal, Côte d'Ivoire
 
 ## How it would work for real
 
-E Pay does not build its own payment network. It connects to licensed companies that already link Africa's mobile money networks and banks, and later to the Pan-African Payment and Settlement System (PAPSS). E Pay is the front door: the app, the USSD menu, the quote and the customer relationship.
+MPay does not build its own payment network. It connects to licensed companies that already link Africa's mobile money networks and banks, and later to the Pan-African Payment and Settlement System (PAPSS). MPay is the front door: the app, the USSD menu, the quote and the customer relationship.
 
 **Licensing path**
 1. Register the company in Uganda, with anti-money-laundering, data protection and complaints policies.
