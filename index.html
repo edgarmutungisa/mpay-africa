@@ -84,6 +84,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--brand2);border-c
 .hint b{color:var(--brand)}
 .big{font-size:32px;font-weight:700;text-align:center;border:0;background:none;padding:6px}
 .big:focus{outline:none}
+.big.amt{border-bottom:2px solid var(--brand2);border-radius:0;max-width:260px;display:block;margin:0 auto}
 .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 10px}
 .chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:12.5px;cursor:pointer}
 .quote{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
@@ -180,6 +181,7 @@ footer{border-top:1px solid var(--line);padding:22px 28px;font-size:12.5px;color
       <li><b>One app, every network</b>MTN MoMo, Airtel Money, M-Pesa, Orange Money, Wave and bank accounts, connected through licensed partners.</li>
       <li><b>Send to an email or @username</b>The receiver gets a secure link and chooses where to collect the money. Unclaimed money returns to the sender after 7 days.</li>
       <li><b>No hidden exchange markup</b>The quote shows the rate, the fee and the amount that arrives, in both currencies.</li>
+      <li><b>Carbon income for farmers</b>Farmers receive their share of carbon income straight to their phone and can check what their trees could earn with the MitiCarbon calculator. Projects pay every farmer at once from the Farmer payouts tab.</li>
       <li><b>Savings groups, bills and school fees</b>Group wallets for SACCOs and savings groups, and cross-border bill payments.</li>
     </ul>
     <p class="note">Try it on the phone: send money, request or split a bill, pay school fees, contribute to a savings group. Any four digits work as the PIN. Exchange rates are illustrative, not live.</p>
@@ -199,7 +201,7 @@ footer{border-top:1px solid var(--line);padding:22px 28px;font-size:12.5px;color
     <h2>The same service on the simplest phone, through a USSD menu</h2>
     <p>Many people across Africa still use basic phones, or have no data bundle. MPay works for them through a short code, the way mobile money already does. It shares the same wallet and the same prices as the app.</p>
     <ul class="points">
-      <li><b>Try it</b>Press the keys to dial *123#, then the green call key. Reply with numbers and press OK. Send to Kenya, check your balance or pay a bill.</li>
+      <li><b>Try it</b>Press the keys to dial *123#, then the green call key. Reply with numbers and press OK. Send to Kenya, check your balance, pay a bill or see your carbon income.</li>
       <li><b>Short screens</b>Every screen fits the length limit of a USSD message, and every send shows the fee and the amount received before the PIN.</li>
       <li><b>The real short code</b>*123# is a stand-in. A real code is assigned through the mobile networks and the regulator.</li>
     </ul>
@@ -275,7 +277,7 @@ footer{border-top:1px solid var(--line);padding:22px 28px;font-size:12.5px;color
 
 <script>
 /* MPay Africa prototype. Author: Mutungisa Edgar, 2026. */
-const BRAND='MPay', KEY='mpay-demo-v1';
+const BRAND='MPay', KEY='mpay-demo-v2';
 // Illustrative units per US$1. Not live rates.
 const CT={
  UG:{n:'Uganda',cur:'UGX',cc:'256',r:3700,nets:['MTN MoMo','Airtel Money']},
@@ -291,7 +293,7 @@ const CT={
 };
 // First two digits of the national number. Only well-established ranges; the user can always change the network.
 const PFX={UG:{'MTN MoMo':['76','77','78'],'Airtel Money':['70','74','75']},KE:{'M-Pesa':['70','71','72','79','11'],'Airtel Money':['73','78','10']},RW:{'MTN MoMo':['78','79'],'Airtel Money':['72','73']}};
-const HOME='UG', HC=CT[HOME].cur, TYPICAL=0.08;
+const HOME='UG', HC=CT[HOME].cur, TYPICAL=0.08, LIMIT=20000000, MITI='https://edgarmutungisa.github.io/africa-carbon-calculator/';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dec=c=>['UGX','TZS','RWF','XOF','NGN'].includes(c)?0:2;
@@ -305,7 +307,7 @@ function quote(amt,to,method){amt=+amt||0;const cross=to!==HOME;const rate=cross
 
 function seed(){const d=864e5,t=Date.now();return{bal:1250000,
  contacts:[{n:'Amina',type:'phone',c:'KE',net:'M-Pesa',id:'0712 000 001'},{n:'Grace',type:'phone',c:'RW',net:'MTN MoMo',id:'0788 000 002'},{n:'Peter',type:'phone',c:'UG',net:'MTN MoMo',id:'0772 000 003'},{n:'Kofi',type:'user',c:'GH',id:'@kofi'},{n:'Joy',type:'email',c:'UG',id:'joy@example.com'}],
- tx:[{id:'MP-7Q2K9',t:t-d*2,k:'in',title:'Received from Grace',sub:'MTN MoMo Rwanda',amt:180000},{id:'MP-4HN2D',t:t-d*3,k:'out',title:'School fees, St. Mary\'s (sample)',sub:'Bill payment',amt:-450000},{id:'MP-9XWT1',t:t-d*5,k:'out',title:'Sent to Amina',sub:'M-Pesa Kenya · received KES 3,486.49',amt:-101000}],
+ tx:[{id:'MP-C4RB1',t:t-d,k:'in',carbon:1,title:'Carbon payment: Kigezi tree project',sub:'3.2 t CO₂e · farmers\' 60% share',amt:1420800,lines:[['From','Kigezi smallholder tree project (sample)'],['For','3.2 t CO₂e of verified credits from your trees'],['Farmers\' share','60% of carbon income'],['Amount',fmt(1420800,HC)]],msg:'Carbon income is paid straight to your phone. Check what your trees could earn with the MitiCarbon calculator.'},{id:'MP-7Q2K9',t:t-d*2,k:'in',title:'Received from Grace',sub:'MTN MoMo Rwanda',amt:180000},{id:'MP-4HN2D',t:t-d*3,k:'out',title:'School fees, St. Mary\'s (sample)',sub:'Bill payment',amt:-450000},{id:'MP-9XWT1',t:t-d*5,k:'out',title:'Sent to Amina',sub:'M-Pesa Kenya · received KES 3,486.49',amt:-101000}],
  groups:[{id:'g1',name:'Rugarama Women Savings Group',per:50000,bal:1400000,members:['Edgar','Annet','Brenda','Christine','Doreen','Esther','Florence','Gloria'],next:2,ledger:[{t:t-d*6,who:'Annet',amt:50000},{t:t-d*6,who:'Brenda',amt:50000},{t:t-d*7,who:'Edgar',amt:50000}]}],
  reqs:[]}}
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.tx)S=seed();
@@ -323,7 +325,7 @@ let cur='home',sf=null,pin=null;
 function go(s){cur=s;if(s==='send'&&!sf)sf=newSend();render()}
 function newSend(){return{step:1,type:'phone',c:'KE',net:'M-Pesa',id:'',name:'',amt:'',from:'wallet',note:''}}
 function render(){
- $('#nav').innerHTML=NAV.map(([k,l])=>`<button class="${cur===k||(k==='home'&&['request','add','receipt'].includes(cur))?'on':''}" onclick="${k==='send'?'sf=null;':''}go('${k}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
+ $('#nav').innerHTML=NAV.map(([k,l])=>`<button class="${cur===k||(k==='home'&&['request','add','receipt','carbon'].includes(cur))?'on':''}" onclick="${k==='send'?'sf=null;':''}go('${k}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
  $('#view').innerHTML=pin?pinView():(V[cur]||V.home)();$('#view').scrollTop=0;
  if(!pin&&cur==='send'&&sf.step===2)sendQuote();
 }
@@ -336,9 +338,10 @@ const V={
    <div class="act" onclick="sf=null;go('send')"><i>↗</i>Send abroad</div>
    <div class="act" onclick="rq.mode='req';go('request')"><i>↙</i>Request</div>
    <div class="act" onclick="rq.mode='split';go('request')"><i>÷</i>Split a bill</div>
-   <div class="act" onclick="pf.cat='School fees';go('pay')"><i>✎</i>School fees</div>
-   <div class="act" onclick="go('pay')"><i>⚡</i>Pay bills</div>
+   <div class="act" onclick="pf.cat='School fees';go('pay')"><i>✎</i>Bills and fees</div>
+   <div class="act" onclick="go('carbon')"><i>♣</i>Carbon income</div>
    <div class="act" onclick="go('groups')"><i>◎</i>Savings group</div></div>
+  ${carbonCard()}
   <p class="sec">Send again</p>
   <div class="people">${S.contacts.map((c,i)=>`<div class="person" onclick="pick(${i})"><div class="avatar">${esc(c.n[0])}</div>${esc(c.n)}<br><span class="note">${CT[c.c].n}</span></div>`).join('')}</div>
   <p class="sec">Recent activity <a onclick="go('history')">See all</a></p>
@@ -357,15 +360,21 @@ const V={
   <p class="sec">Recent</p>${S.contacts.map((x,i)=>`<div class="tx" onclick="pick(${i})"><div class="ic">${esc(x.n[0])}</div><div class="m"><b>${esc(x.n)}</b><span>${esc(x.id)} · ${x.net?esc(x.net)+', ':''}${CT[x.c].n}</span></div></div>`).join('')}`;
   if(sf.step===2)return head('How much?','sf.step=1;render()')+`
   <p class="note" style="text-align:center">To ${esc(sf.name||sf.id)} · ${sf.net&&sf.type==='phone'?esc(sf.net)+', ':''}${c.n}</p>
-  <input class="big" id="sAmt" inputmode="numeric" placeholder="0" value="${sf.amt?(+sf.amt).toLocaleString('en-US'):''}" oninput="sf.amt=this.value.replace(/[^0-9]/g,'');this.value=sf.amt?(+sf.amt).toLocaleString('en-US'):'';sendQuote()">
+  <p class="note" style="text-align:center;margin:0">Type any amount</p><input class="big amt" id="sAmt" inputmode="numeric" placeholder="0" value="${sf.amt?(+sf.amt).toLocaleString('en-US'):''}" oninput="sf.amt=this.value.replace(/[^0-9]/g,'');this.value=sf.amt?(+sf.amt).toLocaleString('en-US'):'';sendQuote()">
   <p class="note" style="text-align:center;margin-top:-4px">${HC} · balance ${fmt(S.bal,HC)}</p>
-  <div class="chips">${[50000,100000,200000,500000].map(v=>`<button onclick="sf.amt='${v}';render()">${v.toLocaleString('en-US')}</button>`).join('')}</div>
+  <div class="chips">${[[100000,'100,000'],[500000,'500,000'],[1000000,'1 million'],[5000000,'5 million']].map(([v,l])=>`<button onclick="sf.amt='${v}';render()">${l}</button>`).join('')}<button onclick="sf.amt=String(Math.max(0,Math.floor((S.bal-500)/1.01)));render()">All my balance</button></div>
+  <p class="hint" style="text-align:center">Up to ${fmt(LIMIT,HC)} per transfer on a fully verified account. Above your balance, pay from mobile money or a card.</p>
   <label>Pay from</label><select onchange="sf.from=this.value;sendQuote()"><option value="wallet" ${sf.from==='wallet'?'selected':''}>${BRAND} balance</option><option value="momo" ${sf.from==='momo'?'selected':''}>MTN MoMo · 0772 ••• 123</option><option value="card" ${sf.from==='card'?'selected':''}>Visa card •••• 4242 (+2.5% card cost)</option></select>
   <div id="sQuote"></div>
   <label>Note (optional)</label><input placeholder="e.g. school fees for Joel" value="${esc(sf.note)}" oninput="sf.note=this.value">
   <p class="err" id="sErr"></p>
   <button class="cta" id="sGo" onclick="step2()">Review and send</button>`;
  },
+ carbon:()=>{const c=S.tx.filter(x=>x.carbon),tot=c.reduce((a,x)=>a+x.amt,0);return head('Carbon income')+`<div class="bal" style="background:var(--brand)"><p class="k" style="color:#D5F2E9">Carbon income received</p><p class="v">${fmt(tot,HC)}</p><p class="k" style="color:#D5F2E9;margin:0">from ${c.length} payment${c.length===1?'':'s'} for trees on your farm</p></div>
+  <div class="card" style="margin-top:14px"><h4>How it works</h4><p class="note" style="margin:0">Carbon projects sell credits for the carbon your trees store. Your share is paid straight to your phone through MPay, with a reference you can check. No middleman holds your money.</p></div>
+  <a class="cta" style="display:block;text-align:center;text-decoration:none" href="${MITI}" target="_blank" rel="noopener">Check what my trees could earn (MitiCarbon)</a>
+  <button class="cta ghost" onclick="showTab('biz')">I run a project: pay farmers</button>
+  <p class="sec">Carbon payments</p>${c.length?c.map(txRow).join(''):'<p class="note">No carbon payments yet.</p>'}`},
  add:()=>head('Add money')+`<label>From</label><select id="aFrom"><option>MTN MoMo · 0772 ••• 123</option><option>Airtel Money · 0752 ••• 456</option><option>Visa card •••• 4242</option><option>Bank transfer</option></select>
   <label>Amount (${HC})</label><input id="aAmt" inputmode="numeric" value="200000">
   <p class="hint">Adding from mobile money is free. Cards carry a 2.5% card cost, shown before you confirm.</p>
@@ -404,6 +413,8 @@ const V={
 };
 let rq={mode:'req',who:'',amt:'',for:'',tot:'',names:'Edgar, Amina, Peter, Grace',out:null},pf={cat:'School fees',c:'UG',acc:'',amt:''},rcpt=null;
 
+function carbonCard(){const c=S.tx.filter(x=>x.carbon),tot=c.reduce((a,x)=>a+x.amt,0);return`<div class="card" style="border-left:4px solid var(--brand2);cursor:pointer" onclick="go('carbon')"><span class="pill">Carbon income</span><p style="margin:8px 0 2px;font-weight:700;font-size:18px">${fmt(tot,HC)}</p><span class="note">earned from the trees on your farm · see payments, or check what your trees could earn</span></div>`}
+function showTab(t){document.querySelector(`#tabs button[data-t="${t}"]`).click();window.scrollTo(0,0)}
 function pick(i){const c=S.contacts[i];sf=Object.assign(newSend(),{type:c.type,c:c.c,net:c.net||CT[c.c].nets[0],id:c.id,name:c.n,step:2});cur='send';render()}
 function netHint(){const h=$('#netHint');if(!h)return;const n=detect(sf.c,sf.id);if(n){sf.net=n;$('#sNet').value=n;h.innerHTML=`Detected from the number: <b>${esc(n)}</b>. Change it if this is wrong.`}else h.textContent=''}
 function step1(){const v=sf.id.trim(),e=$('#sErr');
@@ -423,9 +434,10 @@ function sendQuote(){const q=quote(sf.amt,sf.c,sf.from),c=CT[sf.c],box=$('#sQuot
   <div class="ql tot" style="border:0;margin:0;padding-top:2px"><span>${esc(sf.name||'They')} receive${sf.name?'s':''}</span><span class="pos">${fmt(q.recv,c.cur)}</span></div>
   <p class="note" style="margin:6px 0 0">Arrives in about a minute · rate locked for 10 minutes when you confirm</p></div>
   ${q.cross?`<div class="save">At the typical ~8% cost of sending to the region, this would cost about <b>${fmt(q.typical,HC)}</b>. With ${BRAND} you pay <b>${fmt(q.fee+q.card,HC)}</b>.</div>`:''}`;
- const e=$('#sErr');if(e)e.textContent=sf.from==='wallet'&&q.total>S.bal?'Not enough balance. Pay from MoMo or card, or add money.':''}
+ const e=$('#sErr');if(e)e.textContent=q.amt>LIMIT?'Above the '+fmt(LIMIT,HC)+' limit per transfer.':sf.from==='wallet'&&q.total>S.bal?'More than your balance. Choose "Pay from" MTN MoMo or a card below, or add money first.':''}
 function step2(){const q=quote(sf.amt,sf.c,sf.from),c=CT[sf.c];
  if(q.amt<1000)return $('#sErr').textContent='Enter at least '+fmt(1000,HC)+'.';
+ if(q.amt>LIMIT)return $('#sErr').textContent='Above the '+fmt(LIMIT,HC)+' limit per transfer. Split it into two transfers, or contact MPay to raise your limit after extra checks.';
  if(sf.from==='wallet'&&q.total>S.bal)return;
  const to=sf.name||sf.id;
  confirmPin('Confirm transfer',[['To',to],['Via',sf.type==='phone'?`${sf.net}, ${c.n} (+${c.cc} ${sf.id})`:`${sf.id} (claim link)`],['You pay',fmt(q.total,HC)],['They receive',fmt(q.recv,c.cur)]],()=>{
@@ -473,12 +485,13 @@ function uShow(t){U.txt=t;uDraw()}
 function uDraw(){$('#lcdTxt').textContent=U.on?U.txt:(U.txt||'MPay\n\nDial *123# and press\nthe green key.\n');$('#lcdIn').textContent=U.buf+'▏'}
 function uEnd(t){U.on=false;U.node=null;U.d={};U.txt=t||'';U.buf='';uDraw()}
 const UN={
- main:{t:()=>`MPay\nBal: ${fmt(S.bal,HC)}\n1 Send money (Uganda)\n2 Send to another country\n3 Check balance\n4 Pay a bill\n0 Exit`,go:v=>({1:()=>{U.d={c:'UG'};return'phone'},2:()=>'country',3:()=>'bal',4:()=>'bill',0:()=>uEnd('Thank you for using MPay.')}[v]||(()=>'main'))()},
+ main:{t:()=>`MPay\nBal: ${fmt(S.bal,HC)}\n1 Send money (Uganda)\n2 Send to another country\n3 Check balance\n4 Pay a bill\n5 Carbon income\n0 Exit`,go:v=>({1:()=>{U.d={c:'UG'};return'phone'},2:()=>'country',3:()=>'bal',4:()=>'bill',5:()=>'carb',0:()=>uEnd('Thank you for using MPay.')}[v]||(()=>'main'))()},
  country:{t:()=>'Send to:\n'+UC.map((c,i)=>`${i+1} ${CT[c].n}`).join('\n')+'\n0 Back',go:v=>v==='0'?'main':UC[+v-1]?(U.d={c:UC[+v-1]},'phone'):'country'},
  phone:{t:()=>`Enter ${CT[U.d.c].n} phone number:`,go:v=>{const d=v.replace(/\D/g,'');if(d.length<9)return'phone';U.d.ph=d;U.d.net=detect(U.d.c,d)||CT[U.d.c].nets[0];return'amount'}},
  amount:{t:()=>`Amount in ${HC}:`,go:v=>{const a=+v.replace(/\D/g,'');if(a<1000)return'amount';U.d.amt=a;return'confirm'}},
  confirm:{t:()=>{const q=quote(U.d.amt,U.d.c,'wallet');U.d.q=q;return`Send ${fmt(q.amt,HC)} to ${U.d.ph} (${U.d.net}, ${CT[U.d.c].n})\nFee: ${fmt(q.fee,HC)}\nThey get: ${fmt(q.recv,CT[U.d.c].cur)}\n1 Confirm\n2 Cancel`},go:v=>v==='1'?(U.d.q.total>S.bal?(uEnd('Not enough balance.'),null):'pin'):(uEnd('Cancelled.'),null)},
  pin:{t:()=>'Enter PIN:',go:v=>{if(!/^\d{4}$/.test(v))return'pin';const q=U.d.q,c=CT[U.d.c];S.bal-=q.total;const t=addTx({k:'out',title:'Sent to '+U.d.ph+' (USSD)',sub:`${U.d.net} ${c.n} · received ${fmt(q.recv,c.cur)}`,amt:-q.total,lines:[['Sent to',U.d.ph],['Network',U.d.net],['Country',c.n],['You sent',fmt(q.amt,HC)],['Fee',fmt(q.fee,HC)],['Received',fmt(q.recv,c.cur)]]});uEnd(`Sent. ${fmt(q.recv,c.cur)} to ${U.d.ph}.\nRef ${t.id}\nNew bal: ${fmt(S.bal,HC)}\nAn SMS confirmation follows.`);render();return null}},
+ carb:{t:()=>{const c=S.tx.filter(x=>x.carbon);return`Carbon income\nTotal: ${fmt(c.reduce((a,x)=>a+x.amt,0),HC)}\n`+(c[0]?`Last: ${fmt(c[0].amt,HC)}\n${c[0].title.replace('Carbon payment: ','')}`:'None yet')+'\n0 Back'},go:()=>'main'},
  bal:{t:()=>`Your MPay balance:\n${fmt(S.bal,HC)}\n\n0 Back`,go:()=> 'main'},
  bill:{t:()=>'Pay a bill:\n1 School fees\n2 Electricity\n3 Water\n0 Back',go:v=>v==='0'?'main':['1','2','3'].includes(v)?(U.d={c:'UG',bill:['School fees','Electricity','Water'][+v-1]},'acc'):'bill'},
  acc:{t:()=>`${U.d.bill}\nEnter account number:`,go:v=>{if(v.length<3)return'acc';U.d.acc=v;U.d.billing=1;return'amount'}}
