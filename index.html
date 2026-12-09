@@ -312,7 +312,8 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.tx)S=seed(
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 function addTx(o){const tx=Object.assign({id:ref(),t:Date.now()},o);S.tx.unshift(tx);save();return tx}
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
-function download(name,text){const b=new Blob([text],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+let DL=null;(async()=>{try{if(window.claude&&window.claude.use)DL=await window.claude.use('downloads')}catch(e){}})();
+async function download(name,text){if(DL){try{await DL.save({filename:name,data:text});toast('Saved');return}catch(e){if(e&&e.code==='declined')return}}const b=new Blob([text],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied'),()=>toast('Copy not available here'))}
 
 /* ---------- phone app ---------- */
