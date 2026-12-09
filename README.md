@@ -47,7 +47,7 @@ The whole prototype is one self-contained `index.html`. Open it in any modern br
 | Transfer | Fee |
 |---|---|
 | Within Uganda | 0.5% (minimum UGX 200) |
-| To another country | 1% (minimum UGX 500) |
+| To another country | 1.5% (minimum UGX 500); aim to fall towards 1% as volume lowers partner costs |
 | Paying by card | plus 2.5% card cost |
 | Savings group contributions | free |
 | Farmer payouts | 0.5% per payout, paid by the project |

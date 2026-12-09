@@ -174,7 +174,7 @@ footer{border-top:1px solid var(--line);padding:22px 28px;font-size:12.5px;color
     <h2>Any phone, any network, any country, with the fee shown before you press send</h2>
     <p>Send from MTN or Airtel in Uganda to M-Pesa in Kenya, Rwanda, Tanzania, Ghana and beyond. Pay to a phone number, an email address or an @username. The receiver gets exactly the amount on the screen: the rate is locked when you confirm.</p>
     <div class="stat">
-      <div><p class="n">1%</p><p class="l">MPay fee across borders<br>(0.5% within a country)</p></div>
+      <div><p class="n">1.5%</p><p class="l">MPay fee across borders<br>(0.5% within a country)</p></div>
       <div><p class="n">~8%</p><p class="l">typical cost of sending US$200 to Sub-Saharan Africa (World Bank)</p></div>
     </div>
     <ul class="points">
@@ -277,7 +277,7 @@ footer{border-top:1px solid var(--line);padding:22px 28px;font-size:12.5px;color
 
 <script>
 /* MPay Africa prototype. Author: Mutungisa Edgar, 2026. */
-const BRAND='MPay', KEY='mpay-demo-v2';
+const BRAND='MPay', KEY='mpay-demo-v3';
 // Illustrative units per US$1. Not live rates.
 const CT={
  UG:{n:'Uganda',cur:'UGX',cc:'256',r:3700,nets:['MTN MoMo','Airtel Money']},
@@ -303,11 +303,11 @@ function curRate(c){for(const k in CT)if(CT[k].cur===c)return CT[k].r;return 1}
 const ref=()=>'MP-'+Math.random().toString(36).slice(2,7).toUpperCase();
 const when=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?'Today '+d.toTimeString().slice(0,5):d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
 function detect(c,num){const d=num.replace(/\D/g,'').replace(new RegExp('^'+CT[c].cc),'').replace(/^0/,'');const p=PFX[c];if(!p||d.length<2)return null;for(const k in p)if(p[k].includes(d.slice(0,2)))return k;return null}
-function quote(amt,to,method){amt=+amt||0;const cross=to!==HOME;const rate=cross?.01:.005;let fee=Math.round(amt*rate);if(amt>0)fee=Math.max(fee,cross?500:200);const card=method==='card'?Math.round(amt*.025):0;return{amt,fee,card,total:amt+fee+card,recv:conv(amt,HC,CT[to].cur),rate:curRate(CT[to].cur)/curRate(HC),cross,typical:Math.round(amt*TYPICAL)}}
+function quote(amt,to,method){amt=+amt||0;const cross=to!==HOME;const rate=cross?.015:.005;let fee=Math.round(amt*rate);if(amt>0)fee=Math.max(fee,cross?500:200);const card=method==='card'?Math.round(amt*.025):0;return{amt,fee,card,total:amt+fee+card,recv:conv(amt,HC,CT[to].cur),rate:curRate(CT[to].cur)/curRate(HC),cross,typical:Math.round(amt*TYPICAL)}}
 
 function seed(){const d=864e5,t=Date.now();return{bal:1250000,
  contacts:[{n:'Amina',type:'phone',c:'KE',net:'M-Pesa',id:'0712 000 001'},{n:'Grace',type:'phone',c:'RW',net:'MTN MoMo',id:'0788 000 002'},{n:'Peter',type:'phone',c:'UG',net:'MTN MoMo',id:'0772 000 003'},{n:'Kofi',type:'user',c:'GH',id:'@kofi'},{n:'Joy',type:'email',c:'UG',id:'joy@example.com'}],
- tx:[{id:'MP-C4RB1',t:t-d,k:'in',carbon:1,title:'Carbon payment: Kigezi tree project',sub:'3.2 t CO₂e · farmers\' 60% share',amt:1420800,lines:[['From','Kigezi smallholder tree project (sample)'],['For','3.2 t CO₂e of verified credits from your trees'],['Farmers\' share','60% of carbon income'],['Amount',fmt(1420800,HC)]],msg:'Carbon income is paid straight to your phone. Check what your trees could earn with the MitiCarbon calculator.'},{id:'MP-7Q2K9',t:t-d*2,k:'in',title:'Received from Grace',sub:'MTN MoMo Rwanda',amt:180000},{id:'MP-4HN2D',t:t-d*3,k:'out',title:'School fees, St. Mary\'s (sample)',sub:'Bill payment',amt:-450000},{id:'MP-9XWT1',t:t-d*5,k:'out',title:'Sent to Amina',sub:'M-Pesa Kenya · received KES 3,486.49',amt:-101000}],
+ tx:[{id:'MP-C4RB1',t:t-d,k:'in',carbon:1,title:'Carbon payment: Kigezi tree project',sub:'3.2 t CO₂e · farmers\' 60% share',amt:1420800,lines:[['From','Kigezi smallholder tree project (sample)'],['For','3.2 t CO₂e of verified credits from your trees'],['Farmers\' share','60% of carbon income'],['Amount',fmt(1420800,HC)]],msg:'Carbon income is paid straight to your phone. Check what your trees could earn with the MitiCarbon calculator.'},{id:'MP-7Q2K9',t:t-d*2,k:'in',title:'Received from Grace',sub:'MTN MoMo Rwanda',amt:180000},{id:'MP-4HN2D',t:t-d*3,k:'out',title:'School fees, St. Mary\'s (sample)',sub:'Bill payment',amt:-450000},{id:'MP-9XWT1',t:t-d*5,k:'out',title:'Sent to Amina',sub:'M-Pesa Kenya · received KES 3,486.49',amt:-101500}],
  groups:[{id:'g1',name:'Rugarama Women Savings Group',per:50000,bal:1400000,members:['Edgar','Annet','Brenda','Christine','Doreen','Esther','Florence','Gloria'],next:2,ledger:[{t:t-d*6,who:'Annet',amt:50000},{t:t-d*6,who:'Brenda',amt:50000},{t:t-d*7,who:'Edgar',amt:50000}]}],
  reqs:[]}}
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.tx)S=seed();
@@ -427,7 +427,7 @@ function sendQuote(){const q=quote(sf.amt,sf.c,sf.from),c=CT[sf.c],box=$('#sQuot
  if(!q.amt){box.innerHTML='';return}
  box.innerHTML=`<div class="quote">
   <div class="ql"><span>You send</span><span>${fmt(q.amt,HC)}</span></div>
-  <div class="ql"><span>${BRAND} fee (${q.cross?'1%':'0.5%'})</span><span>${fmt(q.fee,HC)}</span></div>
+  <div class="ql"><span>${BRAND} fee (${q.cross?'1.5%':'0.5%'})</span><span>${fmt(q.fee,HC)}</span></div>
   ${q.card?`<div class="ql"><span>Card cost (2.5%)</span><span>${fmt(q.card,HC)}</span></div>`:''}
   ${q.cross?`<div class="ql"><span>Exchange rate</span><span>1 ${HC} = ${q.rate.toFixed(q.rate<.1?5:3)} ${c.cur}</span></div>`:''}
   <div class="ql tot"><span>Total you pay</span><span>${fmt(q.total,HC)}</span></div>
