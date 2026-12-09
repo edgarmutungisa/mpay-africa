@@ -73,6 +73,10 @@ MPay does not build its own payment network. It connects to licensed companies t
 - **Phase 2:** a Uganda to Kenya pilot through a licensed partner.
 - **Phase 3:** Rwanda and Tanzania, merchant payment links, then West and Southern Africa.
 
+## Business documents
+
+- `docs/MPay-Africa-financial-model.xlsx`: five-year financial model with assumptions, projections, unit economics and sensitivity. Change the blue inputs on the Assumptions sheet and everything else recalculates.
+
 ## Privacy
 
 The prototype stores its demo data only in the browser on the user's device (`localStorage`). It sends nothing to any server. Sample names and phone numbers are invented.
