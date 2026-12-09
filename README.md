@@ -2,6 +2,8 @@
 
 **Low-cost money transfers across Africa, to any phone, network or country.**
 
+**Live demo:** https://edgarmutungisa.github.io/mpay-africa/
+
 **Author:** Mutungisa Edgar
 **Version:** 0.1 prototype (December 2026)
 
