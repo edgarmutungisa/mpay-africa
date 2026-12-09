@@ -18,6 +18,8 @@ By the World Bank's Remittance Prices Worldwide data, Sub-Saharan Africa has lon
 The whole prototype is one self-contained `index.html`. Open it in any modern browser.
 
 **1. Personal app**
+- **Type any amount**, up to UGX 20,000,000 per transfer on a fully verified account (an illustrative limit). Quick picks go up to 5 million, plus "All my balance".
+- **Carbon income**: farmers see carbon payments for their trees, link to the MitiCarbon calculator, and projects pay farmers from the Farmer payouts tab. Also in the USSD menu (option 5).
 - Send to a **phone number**. The network is detected from the number where the prefix is well established, and the user can always change it.
 - Send to an **email address or @username**. The receiver gets a claim link, and unclaimed money returns after 7 days.
 - A **transparent quote** shows the fee, the exchange rate, the total paid and the exact amount received, next to the typical cost of sending to the region.
